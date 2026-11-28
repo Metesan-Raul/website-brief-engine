@@ -28,3 +28,10 @@ test('flags contact, booking, language and image responsibilities', () => {
 test('plain-text export is explicit about its limits', () => {
   assert.match(formatBrief(planBrief(valid)), /not a quote/);
 });
+
+test('a filter request adds one data dependency to the plan and text export', () => {
+  const plan = planBrief({ ...valid, features: ['filters', 'gallery', 'filters'] });
+  assert.equal(plan.dependencies.filter(item => item.id === 'filter-data').length, 1);
+  assert.match(formatBrief(plan), /missing attributes and empty results/);
+  assert.equal(planBrief(valid).dependencies.some(item => item.id === 'filter-data'), false);
+});

@@ -23,6 +23,7 @@ export function planBrief(input) {
   if (selected.includes('booking')) add('booking', 'Define availability, timezones, conflicts and cancellation rules.');
   if (selected.includes('multilingual')) add('content', 'Agree languages, translation ownership and review of each language.');
   if (selected.includes('gallery')) add('assets', 'Confirm permission to use images and prepare appropriate image sizes.');
+  if (selected.includes('filters')) add('filter-data', 'Agree which fields drive filters, who maintains their values, and how to handle missing attributes and empty results.');
   return {
     business: input.business.trim(),
     goal: input.goal,
