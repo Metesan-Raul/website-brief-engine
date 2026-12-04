@@ -30,7 +30,9 @@ console.log(formatBrief(plan));
 
 **Goals:** `enquiries`, `portfolio`, `catalogue`, `sales`.
 
-**Features:** `contact-form`, `gallery`, `filters`, `payments`, `booking`, `multilingual`.
+**Features:** `contact-form`, `gallery`, `filters`, `payments`, `booking`, `multilingual`, `content-migration`.
+
+For a redesign, select `content-migration` to include a page inventory, URL mapping, and ownership of redirect checks. The module does not move pages or create redirects.
 
 Invalid input throws a `TypeError`. Features are deduplicated and sorted; the input is not mutated. The returned object contains the normalised brief, dependencies, discovery questions and an explicit `scope-discussion-required` status.
 

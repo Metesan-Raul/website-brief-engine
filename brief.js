@@ -1,5 +1,5 @@
 const goals = new Set(['enquiries', 'portfolio', 'catalogue', 'sales']);
-const features = new Set(['contact-form', 'gallery', 'filters', 'payments', 'booking', 'multilingual']);
+const features = new Set(['contact-form', 'gallery', 'filters', 'payments', 'booking', 'multilingual', 'content-migration']);
 
 /** Validate untrusted brief data and turn it into explicit planning questions.
  * No pricing, delivery guarantees or external requests are produced.
@@ -24,6 +24,7 @@ export function planBrief(input) {
   if (selected.includes('multilingual')) add('content', 'Agree languages, translation ownership and review of each language.');
   if (selected.includes('gallery')) add('assets', 'Confirm permission to use images and prepare appropriate image sizes.');
   if (selected.includes('filters')) add('filter-data', 'Agree which fields drive filters, who maintains their values, and how to handle missing attributes and empty results.');
+  if (selected.includes('content-migration')) add('migration', 'List the pages to keep, map old URLs to new ones, and agree who checks redirects after launch.');
   return {
     business: input.business.trim(),
     goal: input.goal,

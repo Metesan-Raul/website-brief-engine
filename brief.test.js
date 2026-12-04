@@ -35,3 +35,12 @@ test('a filter request adds one data dependency to the plan and text export', ()
   assert.match(formatBrief(plan), /missing attributes and empty results/);
   assert.equal(planBrief(valid).dependencies.some(item => item.id === 'filter-data'), false);
 });
+
+test('plans page and URL migration only when requested', () => {
+  const plan = planBrief({ ...valid, features: ['content-migration', 'gallery', 'content-migration'] });
+  assert.deepEqual(plan.features, ['content-migration', 'gallery']);
+  assert.deepEqual(plan.dependencies.map(item => item.id), ['assets', 'migration']);
+  assert.match(formatBrief(plan), /map old URLs to new ones/);
+  assert.match(formatBrief(plan), /who checks redirects after launch/);
+  assert.equal(planBrief(valid).dependencies.some(item => item.id === 'migration'), false);
+});
