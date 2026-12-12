@@ -29,6 +29,13 @@ test('plain-text export is explicit about its limits', () => {
   assert.match(formatBrief(planBrief(valid)), /not a quote/);
 });
 
+test('a catalogue without add-ons still needs a product content plan', () => {
+  const plan = planBrief({ ...valid, goal: 'catalogue', features: [] });
+  assert.deepEqual(plan.dependencies.map(item => item.id), ['catalogue-content']);
+  assert.match(formatBrief(plan), /discontinued items/);
+  assert.equal(planBrief(valid).dependencies.some(item => item.id === 'catalogue-content'), false);
+});
+
 test('a filter request adds one data dependency to the plan and text export', () => {
   const plan = planBrief({ ...valid, features: ['filters', 'gallery', 'filters'] });
   assert.equal(plan.dependencies.filter(item => item.id === 'filter-data').length, 1);

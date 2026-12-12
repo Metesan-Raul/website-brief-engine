@@ -19,6 +19,7 @@ export function planBrief(input) {
   const dependencies = new Map();
   const add = (key, detail) => dependencies.set(key, detail);
   if (selected.includes('contact-form')) add('enquiry-delivery', 'Choose a delivery provider, validate on the server and test failure handling.');
+  if (input.goal === 'catalogue') add('catalogue-content', 'Agree where product information comes from, who updates it, and how to handle discontinued items.');
   if (selected.includes('payments') || input.goal === 'sales') add('commerce', 'Agree payment provider, order lifecycle, refunds and inventory responsibilities.');
   if (selected.includes('booking')) add('booking', 'Define availability, timezones, conflicts and cancellation rules.');
   if (selected.includes('multilingual')) add('content', 'Agree languages, translation ownership and review of each language.');
